@@ -11,3 +11,13 @@ function goCode(f, rel) {
   if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
   [].forEach.call(document.querySelectorAll('a[data-line="msg"][data-add]'), function (a) { a.href = a.getAttribute('data-add'); });
 })();
+
+// 複製需求清單
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var t = document.getElementById(b.getAttribute('data-copy')).innerText;
+  var done = function () { b.textContent = '已複製，貼到 LINE 傳給我'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { fallback(); });
+  else fallback();
+  function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById(b.getAttribute('data-copy'))); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (x) { b.textContent = '請長按選取後複製'; } }
+});
