@@ -214,3 +214,13 @@ a.q{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#e8e
 @media (max-width:860px){.guides{grid-template-columns:1fr 1fr}.art{display:block}.toc{display:none}.art h1{font-size:26px}.ask{flex-direction:column;text-align:center}}
 @media (max-width:520px){.guides{grid-template-columns:1fr}}
 .tbl td:first-child{min-width:6.5em}
+/* 常見情境連環圖 */
+.story{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:8px 0 24px}
+.story-meta{font-size:13px;color:#6b7280;margin-bottom:12px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.panel{border:2px solid var(--navy);border-radius:12px;overflow:hidden;background:#fff}
+.panel svg{display:block;width:100%;height:auto}
+.panel p{margin:0;padding:10px 12px;font-size:14px;line-height:1.5;border-top:2px solid var(--navy);min-height:64px}
+.panel p b{color:var(--navy)}
+.take{margin-top:14px;background:#f5eedf;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:14px;color:#6f5320}
+@media (max-width:760px){.story{padding:16px}.strip{grid-template-columns:repeat(2,1fr);gap:8px}.panel p{font-size:13px;min-height:0}}
