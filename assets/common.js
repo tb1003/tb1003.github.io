@@ -4,3 +4,10 @@ function goCode(f, rel) {
   if (q) location.href = rel + 'case/' + encodeURIComponent(q) + '.html';
   return false;
 }
+
+// 「LINE 問這間」用的預填訊息連結（oaMessage）只有手機 LINE 能開；電腦瀏覽器會被導到 LINE 官網，
+// 所以電腦上改成加好友連結，案件代碼另外寫在按鈕下方。
+(function () {
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+  [].forEach.call(document.querySelectorAll('a[data-line="msg"][data-add]'), function (a) { a.href = a.getAttribute('data-add'); });
+})();
