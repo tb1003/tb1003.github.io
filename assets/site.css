@@ -92,6 +92,7 @@ button{font:inherit;cursor:pointer}
 /* cta + footer */
 .cta{margin-top:48px}
 .cta-in{background:var(--navy);border-radius:16px;color:#fff;display:flex;align-items:center;padding:30px 40px;gap:28px}
+.qr-link{display:block;flex:none;line-height:0}.hero-qr{text-decoration:none}.qr-link:hover .qr,.hero-qr:hover{box-shadow:0 0 0 3px var(--lgreen)}
 .cta .qr{background:#fff;border-radius:8px;padding:6px;flex:none}
 .cta-tx{flex:1}.cta h3{font-size:23px;margin-bottom:6px}.cta p{color:#c9d3e3;font-size:14px;margin:0}
 .cta .cta-link{margin-top:8px}.cta .cta-link a{color:#fff}
