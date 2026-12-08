@@ -37,7 +37,16 @@
 <main><div class="wrap crumbs"><a href="../index.html">首頁</a> › 專題文章</div>
 <section class="wrap">
   <div class="ah"><h1>專題文章</h1><p class="lead">找廠房、買工業地前常遇到的問題，一篇講清楚一件事。每篇都附法條連結與相關案件。</p></div>
-  <p class="mute">文章準備中。</p>
+  <div class="facet">
+    <div class="ftabs" role="tablist"><button type="button" data-tab="t" class="on">依主題</button><button type="button" data-tab="r">依地區</button><button type="button" data-tab="p">依園區</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="srch"><input id="q" type="search" placeholder="搜尋文章，例如：丁建、淨高、重購退稅" aria-label="搜尋文章"></div>
+  </div>
+  <div id="featWrap"><div class="sec-t">新手必讀 <small>第一次找廠房，先看這幾篇</small></div><div class="feat3" id="feat"></div></div>
+  <div class="sec-t" id="listT">最新文章</div>
+  <div class="agrid" id="list"></div>
+  <p class="mute" id="empty" hidden>沒有符合的文章，換個條件試試。</p>
+  <div class="pager" id="pager"></div>
 </section>
 </main>
 <section class="cta wrap">
@@ -60,5 +69,6 @@
   </div>
 </footer>
 <script src="../assets/common.js"></script>
-</body>
+<script>window.ARTS=[{"slug":"ding-zone-factory","url":"articles/ding-zone-factory.html","title":"丁種建築用地能不能設廠？先過土地、建物、登記三關","summary":"丁建是法律明列可以設廠的土地，但能不能辦工廠登記，還要看建物與實際使用。","topics":["工廠登記","土地與分區","工業地"],"scope":"general","counties":[],"parks":[],"minutes":6,"checked":"2026-12-08","published":"2026-12-08","featured":true,"n":9,"nby":{"桃園市":9,"台中市":0,"台南市":0,"新竹縣":0,"台北市":0,"南投縣":0},"local":{}},{"slug":"factory-specs-four-numbers","url":"articles/factory-specs-four-numbers.html","title":"挑高、樑下淨高、載重、電力：看廠房先記這四個數字","summary":"廣告上的挑高量法不一；機台能不能進、能不能運轉，要看樑下淨高、載重與電力。","topics":["看廠規格","廠房"],"scope":"general","counties":[],"parks":[],"minutes":5,"checked":"2026-12-08","published":"2026-12-08","featured":true,"n":63,"nby":{"桃園市":26,"台中市":28,"台南市":5,"新竹縣":3,"台北市":1,"南投縣":0},"local":{}}];window.TOPICS=["廠房","工業地","土地與分區","工廠登記","看廠規格"];window.COUNTIES=["桃園市","台中市","台南市","新竹縣","台北市","南投縣"];</script>
+<script src="../assets/articles.js"></script></body>
 </html>
