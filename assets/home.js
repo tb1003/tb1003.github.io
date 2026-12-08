@@ -43,7 +43,7 @@
   function renderList() {
     var rows = CASES.filter(function (c) { return base(c) && (!st.spot || c.hs === st.spot); });
     var where = st.spot ? (HS[st.spot].kind === 'park' ? HS[st.spot].label : HS[st.spot].county + HS[st.spot].town) : st.county || '全台';
-    $('listTitle').textContent = where + '・' + rows.length + ' 件已核實案件';
+    $('listTitle').textContent = where + '・' + rows.length + ' 件案件';
     $('list').innerHTML = rows.map(card).join('');
     $('empty').hidden = rows.length > 0;
     $('spotClear').hidden = !st.spot;
