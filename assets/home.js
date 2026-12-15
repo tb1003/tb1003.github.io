@@ -31,7 +31,7 @@
     return s.join('　');
   }
   function card(c) {
-    return '<a class="card" href="' + c.url + '"><span class="thumb"><img src="assets/illust-' + c.type + '.svg" alt="" loading="lazy"><i>示意圖</i></span>' +
+    return '<a class="card" href="' + c.url + '"><span class="thumb"><img src="' + c.img + '" alt="" loading="lazy"><i>' + (c.illust ? '示意插畫' : '示意圖') + '</i></span>' +
       '<span class="card-b"><span class="card-top"><b class="badge b-' + c.deal + '">' + (c.deal === 'sale' ? '售' : '租') + '</b>' +
       '<b class="badge ' + (c.id === 'park' ? 'b-park' : 'b-np') + '">' + esc(badge(c)) + '</b><span class="code">' + esc(c.code) + '</span></span>' +
       '<span class="card-t">' + esc(c.county + c.district + '・' + TYPE[c.type] + DEAL[c.deal]) + '</span>' +
