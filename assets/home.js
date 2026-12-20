@@ -31,13 +31,17 @@
     return s.join('　');
   }
   function card(c) {
-    return '<a class="card" href="' + c.url + '"><span class="thumb"><img src="' + c.img + '" alt="" loading="lazy"><i>' + (c.illust ? '示意插畫' : '示意圖') + '</i></span>' +
+    var t = c.county + c.district + '・' + TYPE[c.type] + DEAL[c.deal];
+    var cs = (c.cs || []).map(function (x) { return '<span><small>' + esc(x[0]) + '</small><b>' + esc(x[1]) + '</b></span>'; }).join('');
+    var zone = (c.id === 'park' && c.cs && c.cs.length && c.cs[0][0] === '使用分區') ? '<b class="badge b-zone">' + esc(c.cs[0][1]) + '</b>' : '';
+    return '<a class="card card2" href="' + c.url + '"><span class="thumb"><img src="' + c.img + '" alt="" loading="lazy"><i>' + (c.illust ? '示意插畫' : '示意圖') + '</i></span>' +
       '<span class="card-b"><span class="card-top"><b class="badge b-' + c.deal + '">' + (c.deal === 'sale' ? '售' : '租') + '</b>' +
-      '<b class="badge ' + (c.id === 'park' ? 'b-park' : 'b-np') + '">' + esc(badge(c)) + '</b><span class="code">' + esc(c.code) + '</span></span>' +
-      '<span class="card-t">' + esc(c.county + c.district + '・' + TYPE[c.type] + DEAL[c.deal]) + '</span>' +
-      (c.headline ? '<span class="card-h">' + esc(c.headline) + '</span>' : '') +
-      '<span class="card-row"><span class="price">' + esc(c.price_text) + '</span><span class="sz">' + sizes(c) + '</span></span>' +
-      '<span class="feats">' + c.features.map(function (f) { return '<span class="feat">' + esc(f) + '</span>'; }).join('') + '</span></span></a>';
+      '<b class="badge ' + (c.id === 'park' ? 'b-park' : 'b-np') + '">' + esc(badge(c)) + '</b>' + zone + '<span class="code">' + esc(c.code) + '</span></span>' +
+      '<span class="card-t">' + esc(c.headline || t) + '</span>' +
+      (c.headline ? '<span class="card-k">' + esc(t) + '</span>' : '') +
+      '<span class="card-row"><span class="price">' + esc(c.price_text) + '</span></span>' +
+      '<span class="feats">' + c.features.slice(0, 2).map(function (f) { return '<span class="feat">' + esc(f) + '</span>'; }).join('') + '</span></span>' +
+      '<span class="card-s">' + cs + '</span></a>';
   }
 
   function renderList() {
