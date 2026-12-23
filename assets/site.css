@@ -296,3 +296,14 @@ a.q{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#E4E
  .grid3 .card-s span:first-child:nth-last-child(5)~span:nth-child(n+3){grid-column:span 2}
 }
 @media (max-width:1100px){.grid3{grid-template-columns:1fr}}
+
+/* 已成交／已出租：灰階圖＋紅色印章 */
+.sold .thumb img,.c2-media.sold img{filter:grayscale(1);opacity:.5}
+.card.sold .badge{background:#E4E5E8;color:#6b7280}
+.badge.b-sold,.card.sold .badge.b-sold{background:#B3261E;color:#fff}
+.sold .card-t,.sold .card-s b{color:#5b6270}
+.sold .price{color:#B3261E;font-size:18px}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);border:2px solid #B3261E;color:#B3261E;background:#ffffffd9;border-radius:6px;padding:1px 6px;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:2px;text-indent:2px;white-space:nowrap;line-height:1.45;box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 2.5px #B3261E}
+.c2-media .seal{font-size:46px;border-width:5px;border-radius:14px;padding:6px 26px;letter-spacing:10px;text-indent:10px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #B3261E}
+.sold-list{margin-top:0}
+.sold-note{background:#FBEDEC;border:1px solid #EBC3C0;border-radius:10px;padding:12px 16px;margin:12px 0 0;font-size:15px;color:#7d1b15}
